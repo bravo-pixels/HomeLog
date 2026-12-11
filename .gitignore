@@ -1,0 +1,6 @@
+.build/
+.swiftpm/
+DerivedData/
+App/HomeLog.xcodeproj/
+*.xcuserstate
+.DS_Store
