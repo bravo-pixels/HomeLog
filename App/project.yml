@@ -23,8 +23,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.bravopixels.homelog
         PRODUCT_NAME: HomeLog
         SWIFT_VERSION: 6.0
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: "2"
         # Every build here signs to run locally, so anyone can build without
         # a developer account. Scripts/notarize.sh re-signs a Release archive
         # with a Developer ID and the hardened runtime, taking the team ID

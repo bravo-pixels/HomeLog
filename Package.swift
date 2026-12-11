@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "HomeLogCore", targets: ["HomeLogCore"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/groue/GRDB.swift.git", from: "6.29.0"),
+        .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.0.0"),
     ],
     targets: [
         .target(
