@@ -62,7 +62,10 @@ xcodebuild \
 
 echo "==> Checking the signature"
 codesign --verify --deep --strict --verbose=2 "$APP" || fail "signature doesn't verify"
-codesign -dv "$APP" 2>&1 | grep -q 'flags=.*runtime' || fail "hardened runtime isn't on"
+# Captured first: piping straight into `grep -q` lets it exit early, which
+# fails the pipeline under pipefail even when the flag is there.
+signature=$(codesign -dv "$APP" 2>&1)
+[[ "$signature" == *"flags="*"(runtime)"* ]] || fail "hardened runtime isn't on"
 
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
 ZIP="$OUT/HomeLog-$VERSION.zip"
