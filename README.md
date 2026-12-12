@@ -4,6 +4,10 @@ A native macOS app for keeping track of home maintenance: your home's
 systems (HVAC, plumbing, roof…), the items and services in each, recurring
 tasks, service records, spending and contractors.
 
+![The HomeLog Dashboard](docs/images/dashboard.png)
+
+▶︎ [Watch a 40-second tour](docs/images/screencast.mp4)
+
 - **Local only.** Your data is one SQLite file in a folder you choose, with
   attachments next to it. HomeLog makes no network connections and collects
   nothing.
@@ -13,7 +17,8 @@ tasks, service records, spending and contractors.
   "HomeLog" list in Reminders; checking a task off there completes it in
   HomeLog.
 
-Requires macOS 14 or later.
+Requires macOS 14 or later. See the [User Guide](docs/user-guide.md) for
+how to use it.
 
 ## Building
 

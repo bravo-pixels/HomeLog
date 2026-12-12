@@ -88,13 +88,22 @@ struct SystemsPageView: View {
             }
             .background(Theme.background)
             .navigationDestination(for: SystemsRoute.self) { route in
-                switch route {
-                case .system(let id, let tab): SystemDetailPageView(systemID: id, initialTab: tab)
-                case .item(let id): ItemDetailPageView(itemID: id)
-                case .task(let id): TaskDetailPageView(taskID: id)
-                case .service(let id): ServiceDetailPageView(serviceID: id)
-                case .record(let id): RecordDetailPageView(recordID: id)
+                Group {
+                    switch route {
+                    case .system(let id, let tab): SystemDetailPageView(systemID: id, initialTab: tab)
+                    case .item(let id): ItemDetailPageView(itemID: id)
+                    case .task(let id): TaskDetailPageView(taskID: id)
+                    case .service(let id): ServiceDetailPageView(serviceID: id)
+                    case .record(let id): RecordDetailPageView(recordID: id)
+                    }
                 }
+                // `pushOntoSystemsStack` replaces the path, so jumping from one
+                // detail page to another of the same kind (item → item from
+                // global search, say) keeps the view in place with a new ID.
+                // Detail pages load their `@State` snapshot in `onAppear`,
+                // which wouldn't run again, leaving the old page on screen.
+                // A distinct identity per route makes it a fresh page.
+                .id(route)
             }
             .sheet(isPresented: $isAddingSystem, onDismiss: { appModel.loadDashboard() }) {
                 SystemFormSheet(existing: nil)
