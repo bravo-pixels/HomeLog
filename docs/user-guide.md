@@ -9,12 +9,7 @@ network connections.
 
 ![The HomeLog Dashboard](images/dashboard.png)
 
-<details>
-<summary>▶︎ Show a 40-second tour</summary>
-
 ![A 40-second tour: checking off a task, a system and an item, search, and Spending](images/tour.gif)
-
-</details>
 
 ## Contents
 
