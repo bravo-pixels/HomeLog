@@ -25,7 +25,7 @@ The files in `docs/images/` are:
 | 8 | `contractors.png` | Dark | Contractors page. |
 | 9 | `settings.png` | Light | Settings window, with Apple Reminders visible (leave sync off). |
 
-## Screencast (`docs/images/screencast.mp4`, 41 seconds, dark mode)
+## Screencast (`docs/images/tour.gif`, 41 seconds, dark mode)
 
 Record the window on its own with ScreenCaptureKit
 (`SCContentFilter(desktopIndependentWindow:)`), not a screen area: an area
@@ -33,6 +33,11 @@ recording picks up any window or overlay on top of it. Then cut out the
 pauses, cover the DEV markings at the same pixels as the stills, cover
 macOS's capture icon (drawn where the window buttons are) with the top-left
 corner of a still, and encode to H.264 at 1512 px wide with ffmpeg.
+
+It's published as a GIF because GitHub doesn't play a video stored in the
+repository (it serves the file as a download). Convert the MP4 with
+`fps=12,scale=1200:-1:flags=lanczos`, then `palettegen=max_colors=128:stats_mode=diff`
+and `paletteuse=dither=none:diff_mode=rectangle` (about 1.3 MB).
 
 1. On the Dashboard, check off the overdue "Replace furnace filter".
 2. Open HVAC: the next filter change is already scheduled 3 months later.

@@ -6,7 +6,12 @@ tasks, service records, spending and contractors.
 
 ![The HomeLog Dashboard](docs/images/dashboard.png)
 
-▶︎ [Watch a 40-second tour](docs/images/screencast.mp4)
+<details>
+<summary>▶︎ Show a 40-second tour</summary>
+
+![A 40-second tour: checking off a task, a system and an item, search, and Spending](docs/images/tour.gif)
+
+</details>
 
 - **Local only.** Your data is one SQLite file in a folder you choose, with
   attachments next to it. HomeLog makes no network connections and collects
